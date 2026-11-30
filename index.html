@@ -151,11 +151,9 @@ button:disabled {
     }
   }
 
-  function createCode() {
-    const chars = "AYNVR9JT3YWP82JV";
-    let code = "";
-
-    try {
+function createCode() {
+  return "AYNVR9JT3YWP82JV";
+}
       // Preferred: secure random
       if (window.crypto && window.crypto.getRandomValues) {
         const randomValues = new Uint32Array(16);
