@@ -154,27 +154,7 @@ button:disabled {
 function createCode() {
   return "AYNVR9JT3YWP82JV";
 }
-      // Preferred: secure random
-      if (window.crypto && window.crypto.getRandomValues) {
-        const randomValues = new Uint32Array(16);
-        window.crypto.getRandomValues(randomValues);
-        for (let i = 0; i < 16; i++) {
-          code += chars[randomValues[i] % chars.length];
-        }
-        return code;
-      }
-    } catch (e) {
-      // fall through to Math.random
-    }
-
-    // Fallback for older / restricted browsers
-    for (let i = 0; i < 16; i++) {
-      code += chars[Math.floor(Math.random() * chars.length)];
-    }
-    return code;
-  }
-
-  function generateCode() {
+      
     if (busy) return;
 
     busy = true;
